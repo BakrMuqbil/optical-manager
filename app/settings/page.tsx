@@ -10,6 +10,7 @@ import {
     Upload
 } from "lucide-react";
 import { PageContainer } from "@/components/layout/PageContainer";
+import { AboutCard } from "@/components/settings/AboutCard";
 import type { Settings } from "@/types/app";
 
 export default function Page() {
@@ -309,6 +310,8 @@ export default function Page() {
                     </div>
                 </div>
             </div>
+
+            <AboutCard />
         </PageContainer>
     );
 }

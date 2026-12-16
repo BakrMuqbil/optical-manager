@@ -5,6 +5,7 @@ import { TopNavigation } from '@/components/layout/TopNavigation'
 export const metadata: Metadata = {
   title: 'Optical Manager',
   description: 'نظام متكامل لإدارة محلات البصريات والعملاء والفواتير والحسابات والتقارير المالية',
+  authors: [{ name: 'Bakr Mohammed' }],
 }
 
 export default function RootLayout({

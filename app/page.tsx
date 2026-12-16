@@ -1,12 +1,5 @@
 import Link from "next/link";
-import {
-    ArrowLeft,
-    FileText,
-    Plus,
-    Wallet,
-    CreditCard,
-    AlertCircle
-} from "lucide-react";
+import { ArrowLeft, FileText, Plus } from "lucide-react";
 import { db, getSettings } from "@/lib/db";
 import { formatCurrency } from "@/lib/utils/formatCurrency";
 import { PeriodClosureAlert } from "@/components/financial/PeriodClosureAlert";
@@ -18,14 +11,9 @@ export default function DashboardPage() {
     const currency = settings?.currency || "ر.ي";
     const stats = db
         .prepare(
-            `SELECT COUNT(*) count, COALESCE(SUM(total),0) total, COALESCE(SUM(paid),0) paid, COALESCE(SUM(remaining),0) remaining FROM invoices WHERE status <> 'CANCELLED'`
+            `SELECT COUNT(*) count FROM invoices WHERE status <> 'CANCELLED'`
         )
-        .get() as {
-        count: number;
-        total: number;
-        paid: number;
-        remaining: number;
-    };
+        .get() as { count: number };
     const recent = db
         .prepare(
             `SELECT i.id,i.invoice_number,i.invoice_date,i.total,i.paid,i.remaining,i.status,c.name customer_name,c.phone customer_phone FROM invoices i JOIN customers c ON c.id=i.customer_id WHERE i.status<>'CANCELLED' ORDER BY i.invoice_date DESC,i.created_at DESC LIMIT 6`
@@ -68,7 +56,7 @@ export default function DashboardPage() {
                             className="mt-2 text-sm"
                             style={{ color: "var(--text-secondary)" }}
                         >
-                            ملخص سريع للفواتير والمبالغ المستحقة والمتبقية.
+                            ملخص سريع للفواتير.
                         </p>
                     </div>
                 </div>
@@ -91,34 +79,13 @@ export default function DashboardPage() {
             <PeriodClosureAlert />
 
             <CardGrid>
-    <StatCard
-        label="عدد الفواتير"
-        value={String(stats.count)}
-        icon={FileText}
-        tone="primary"
-    />
-
-    <StatCard
-        label="إجمالي المستحق"
-        value={formatCurrency(stats.total, currency)}
-        icon={Wallet}
-        tone="info"
-    />
-
-    <StatCard
-        label="إجمالي المدفوع"
-        value={formatCurrency(stats.paid, currency)}
-        icon={CreditCard}
-        tone="success"
-    />
-
-    <StatCard
-        label="إجمالي المتبقي"
-        value={formatCurrency(stats.remaining, currency)}
-        icon={AlertCircle}
-        tone={stats.remaining > 0 ? "danger" : "success"}
-    />
-</CardGrid>
+                <StatCard
+                    label="عدد الفواتير"
+                    value={String(stats.count)}
+                    icon={FileText}
+                    tone="primary"
+                />
+            </CardGrid>
 
             <section className="mt-6 grid gap-4 md:grid-cols-2">
                 <Link
@@ -248,4 +215,3 @@ export default function DashboardPage() {
         </div>
     );
 }
-

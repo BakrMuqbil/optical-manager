@@ -2,6 +2,9 @@
   "name": "optical-manager",
   "version": "0.1.0",
   "private": true,
+  "description": "Optical Manager - optical shop management system",
+  "author": "Bakr Mohammed <774265902>",
+  "license": "UNLICENSED",
   "main": "electron/main.js",
   "scripts": {
     "dev": "next dev --webpack",
@@ -15,6 +18,7 @@
   "build": {
     "appId": "com.optical.manager",
     "productName": "الأردني للنظارات",
+    "copyright": "Copyright © 2026 Bakr Mohammed. All rights reserved.",
     "directories": {
       "output": "dist"
     },
